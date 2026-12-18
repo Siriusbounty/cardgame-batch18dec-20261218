@@ -1,0 +1,221 @@
+/* The wooden pantry table everything sits on, plus the duel layout. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #2b1608;
+  background:
+    repeating-linear-gradient(90deg, #6b3d1c 0 118px, #5d3417 118px 122px),
+    #6b3d1c;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#pantry-stage {
+  position: relative;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 14px 22px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 2px, rgba(0, 0, 0, 0) 2px 92px);
+}
+
+.hidden { display: none !important; }
+
+#table-screen {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: calc(100vh - 28px);
+}
+
+.table-shake { animation: table-shake .4s ease; }
+@keyframes table-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px) rotate(-.3deg); }
+  55% { transform: translateX(6px) rotate(.3deg); }
+  80% { transform: translateX(-3px); }
+}
+
+/* ---- goblin row ---- */
+#goblin-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#goblin-portrait { position: relative; width: 104px; height: 104px; flex: none; }
+.goblin-face {
+  position: absolute; inset: 26px 6px 0;
+  background: radial-gradient(circle at 50% 35%, #9ed67a, #5da33e 75%);
+  border: 4px solid #2f5c1e;
+  border-radius: 48% 48% 52% 52%;
+}
+.goblin-eye {
+  position: absolute; top: 34%; width: 15px; height: 19px;
+  background: #fff; border: 3px solid #2f5c1e; border-radius: 50%;
+}
+.goblin-eye::after {
+  content: ""; position: absolute; left: 3px; top: 6px;
+  width: 6px; height: 6px; background: #1c1206; border-radius: 50%;
+}
+.goblin-eye.left { left: 20%; } .goblin-eye.right { right: 20%; }
+.goblin-grin {
+  position: absolute; left: 26%; right: 26%; bottom: 16%; height: 16px;
+  border-bottom: 5px solid #2f5c1e; border-radius: 0 0 40px 40px;
+}
+.chef-hat {
+  position: absolute; left: 14px; right: 14px; top: 0; height: 38px;
+  background: #fffdf4; border: 3px solid #d8cfb8;
+  border-radius: 46px 46px 8px 8px;
+}
+
+.fighter-plate {
+  background: rgba(255, 248, 230, .96);
+  border: 3px solid #8a5a2b;
+  border-radius: 14px;
+  padding: 8px 14px 10px;
+  min-width: 228px; width: 228px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .3);
+}
+.fighter-name { font-size: 21px; font-weight: 800; letter-spacing: .2px; }
+.life-bar {
+  position: relative; margin-top: 6px; height: 26px;
+  background: #4a2410; border-radius: 13px; overflow: hidden;
+  border: 2px solid #2b1608;
+}
+.life-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #ff7a5c, #d63a1e);
+  transition: width .55s ease;
+}
+.life-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 16px; text-shadow: 0 1px 2px #000;
+}
+.shield-tag {
+  position: absolute; right: 6px; top: 2px;
+  background: #1677c8; color: #fff; font-weight: 800; font-size: 14px;
+  padding: 1px 8px; border-radius: 10px;
+}
+.energy-line { margin-top: 5px; font-size: 17px; }
+.spent-energy { opacity: .25; filter: grayscale(1); }
+
+#goblin-hand { flex: none; text-align: center; }
+.goblin-hand-label { color: #ffe9c4; font-weight: 700; font-size: 14px; text-shadow: 0 1px 2px #000; margin-bottom: 4px; }
+.card-backs { display: flex; }
+.card-back {
+  width: 52px; height: 74px; margin-left: -16px;
+  background: repeating-linear-gradient(45deg, #7c2d12 0 8px, #93360f 8px 16px);
+  border: 3px solid #fff3d6; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; transform: rotate(var(--tilt));
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .45);
+}
+.card-back:first-child { margin-left: 0; }
+
+#intent-banner {
+  flex: 1;
+  background: #3d1c07;
+  color: #ffe9c4;
+  border: 3px dashed #ffb02e;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+#intent-banner b { color: #ffd23e; }
+
+/* ---- cauldron row ---- */
+#cauldron-row {
+  display: flex; align-items: center; gap: 18px;
+  margin: 14px 0 10px;
+}
+#turn-ribbon {
+  flex: none; width: 150px;
+  background: rgba(61, 28, 7, .9); color: #ffe9c4;
+  border-radius: 12px; padding: 10px 12px; font-size: 16px; line-height: 1.4;
+}
+#cauldron { position: relative; flex: none; width: 170px; text-align: center; }
+#cauldron-pot { font-size: 124px; line-height: 1.05; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .5)); }
+#cauldron-brew {
+  position: absolute; left: 50%; top: 6px; transform: translateX(-50%);
+  width: 96px; height: 26px; border-radius: 50%;
+  background: radial-gradient(ellipse, #b6ff8f, #4caf50 70%);
+  animation: brew-bob 1.6s ease-in-out infinite;
+}
+@keyframes brew-bob { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.07, .9); } }
+#splash-layer { position: absolute; inset: 0; pointer-events: none; }
+.splash-bubble {
+  position: absolute; left: 50%; top: 22px; width: 15px; height: 15px;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8);
+  animation: splash-fly .95s ease-out forwards;
+}
+@keyframes splash-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.35); opacity: 0; }
+}
+
+#potion-preview {
+  flex: 1;
+  background: rgba(255, 248, 230, .97);
+  border: 3px solid #8a5a2b; border-radius: 14px;
+  padding: 10px 16px; min-height: 104px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .3);
+}
+.preview-title { font-size: 25px; font-weight: 800; }
+.preview-body { font-size: 17px; line-height: 1.4; margin-top: 2px; }
+.preview-body .good { color: #1d7a35; }
+.preview-body .bad { color: #c22e12; }
+
+#duel-log {
+  flex: none; width: 300px;
+  background: rgba(43, 22, 8, .88); color: #ffe9c4;
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 16px; line-height: 1.4; min-height: 104px;
+}
+
+/* ---- player row ---- */
+#player-row {
+  display: flex; align-items: flex-end; gap: 14px; margin-top: 16px;
+}
+#player-hand { flex: 1; display: flex; gap: 10px; justify-content: center; }
+#action-column { flex: none; width: 210px; display: flex; flex-direction: column; gap: 9px; }
+
+.big-button {
+  font: inherit; font-size: 21px; font-weight: 800;
+  background: linear-gradient(180deg, #ffb02e, #f07f13);
+  color: #3d1c07; border: 3px solid #7c3f05; border-radius: 14px;
+  padding: 13px 18px; cursor: pointer;
+  box-shadow: 0 5px 0 #7c3f05;
+  transition: transform .08s ease, filter .15s ease;
+}
+.big-button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+.big-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7c3f05; }
+.big-button:disabled { opacity: .45; cursor: not-allowed; }
+.ghost-button {
+  font: inherit; font-size: 18px; font-weight: 700;
+  background: rgba(255, 248, 230, .92); color: #5d3417;
+  border: 3px solid #8a5a2b; border-radius: 14px; padding: 10px 14px; cursor: pointer;
+}
+.ghost-button:hover { background: #fff8e6; }
+.keys-hint { color: #ffe9c4; font-size: 14px; margin: 0; text-align: center; text-shadow: 0 1px 2px #000; }
+kbd {
+  background: #fff8e6; color: #3d1c07; border-radius: 5px;
+  padding: 1px 7px; font-family: inherit; font-weight: 800;
+  box-shadow: 0 2px 0 #8a5a2b;
+}
+
+.floating-number {
+  position: absolute; font-size: 44px; font-weight: 900;
+  pointer-events: none; animation: float-up 1.25s ease-out forwards;
+  text-shadow: 0 2px 0 #2b1608, 0 0 14px rgba(0, 0, 0, .35);
+}
+.floating-number.hurt { color: #ff5a3c; }
+.floating-number.heal { color: #7be382; }
+@keyframes float-up {
+  0% { transform: translateY(16px) scale(.8); opacity: 0; }
+  25% { opacity: 1; transform: translateY(0) scale(1.12); }
+  100% { transform: translateY(-64px) scale(1); opacity: 0; }
+}

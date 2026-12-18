@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Pantry — a goblin-chef card duel</title>
+<link rel="stylesheet" href="./styles/pantry-table.css">
+<link rel="stylesheet" href="./styles/ingredient-cards.css">
+<link rel="stylesheet" href="./styles/title-and-endings.css">
+</head>
+<body>
+<main id="pantry-stage" aria-label="Potion Pantry card game">
+
+  <section id="title-screen" class="screen">
+    <div class="title-shelf" aria-hidden="true">
+      <span class="jar jar-fire"></span><span class="jar jar-water"></span>
+      <span class="jar jar-leaf"></span><span class="jar jar-star"></span>
+    </div>
+    <p class="title-kicker">A CARD DUEL IN A VERY SMALL KITCHEN</p>
+    <h1 id="game-title">POTION<br>PANTRY</h1>
+    <p class="title-tagline">Out-brew <strong>Chef Grumbletum</strong>, the goblin who guards the last jam tart.</p>
+    <div id="title-card-fan" aria-hidden="true"></div>
+    <div class="title-rules">
+      <p><b>Pick 2–3 ingredient cards</b> and brew them into one potion. Same colours hit harder; mixed colours do tricks.</p>
+      <p><b>Watch the goblin's intent</b> — he always shows his next move. Shield it, weaken it with steam, or race him.</p>
+      <p>Energy refills each turn. First cook to drop the other to <b>0 life</b> wins the tart.</p>
+    </div>
+    <div class="recipe-strip" aria-label="Recipe hints">
+      <span><i class="pip pip-fire">▲</i><i class="pip pip-fire">▲</i> Ember Bomb</span>
+      <span><i class="pip pip-fire">▲</i><i class="pip pip-water">●</i> Steam Scald · weakens</span>
+      <span><i class="pip pip-water">●</i><i class="pip pip-water">●</i> Healing Draught</span>
+      <span><i class="pip pip-leaf">◆</i><i class="pip pip-leaf">◆</i> Barkskin Shield</span>
+      <span><i class="pip pip-star">★</i><i class="pip pip-star">★</i> Starlight · draw</span>
+    </div>
+    <button id="start-duel-button" class="big-button" type="button">▶&nbsp; Start the duel</button>
+    <p class="keys-hint">Mouse, or keys <kbd>1</kbd>–<kbd>5</kbd> pick cards · <kbd>B</kbd> brew · <kbd>E</kbd> end turn</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="goblin-row">
+      <div id="goblin-portrait" aria-hidden="true">
+        <div class="goblin-face"><span class="goblin-eye left"></span><span class="goblin-eye right"></span><span class="goblin-grin"></span></div>
+        <div class="chef-hat"></div>
+      </div>
+      <div class="fighter-plate" id="goblin-plate"></div>
+      <div id="goblin-hand" aria-label="Goblin hand, face down"></div>
+      <div id="intent-banner" role="status"></div>
+    </header>
+
+    <section id="cauldron-row">
+      <div id="turn-ribbon"></div>
+      <div id="cauldron" aria-hidden="true">
+        <div id="cauldron-brew"></div>
+        <div id="cauldron-pot">🫕</div>
+        <div id="splash-layer"></div>
+      </div>
+      <div id="potion-preview" role="status"></div>
+      <div id="duel-log" aria-live="polite"></div>
+    </section>
+
+    <footer id="player-row">
+      <div class="fighter-plate" id="player-plate"></div>
+      <div id="player-hand" aria-label="Your hand"></div>
+      <div id="action-column">
+        <button id="brew-button" class="big-button" type="button">🧪 Brew potion</button>
+        <button id="end-turn-button" class="ghost-button" type="button">End turn ⏭</button>
+        <p class="keys-hint"><kbd>1</kbd>–<kbd>5</kbd> pick · <kbd>B</kbd> brew · <kbd>E</kbd> end</p>
+      </div>
+    </footer>
+    <div id="floating-numbers" aria-hidden="true"></div>
+  </section>
+
+  <section id="ending-screen" class="screen hidden">
+    <p class="title-kicker" id="ending-kicker">THE DUEL IS DONE</p>
+    <h2 id="ending-title">You win!</h2>
+    <div id="ending-art" aria-hidden="true">🏆</div>
+    <p id="ending-story"></p>
+    <div id="ending-stats"></div>
+    <button id="play-again-button" class="big-button" type="button">↻&nbsp; Brew another duel</button>
+    <p class="keys-hint">Press <kbd>Enter</kbd> to play again</p>
+  </section>
+
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
